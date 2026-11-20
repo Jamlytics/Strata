@@ -47,6 +47,15 @@ endif()
 if(STRATA_PORTABLE AND MSVC)
   set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")
 endif()
+# Opt-in, host-only: build ggml-cpu with explicit ISA switches for one named CPU instead of ggml's `-march=native`.
+# On Nix the cc-wrapper silently drops `-march=native` (NIX_ENFORCE_NO_NATIVE), and ggml has no x86 arch string, so a
+# "native" Nix build ends up with ggml's SCALAR dots: an IQ3_XXS expert's down rows then run
+# ggml_vec_dot_iq3_xxs_q8_K_generic.  Naming the CPU here keeps ggml's SIMD and still leaves Strata's own kernel files
+# on their per-file flags and their run-time dispatch (issue #795).  Empty (the default) changes nothing.
+set(STRATA_CPU_ARCH "" CACHE STRING "opt-in host build: name the CPU for ggml-cpu (for example znver5, skylake-avx512); empty = ggml's own native detection")
+if(STRATA_CPU_ARCH AND STRATA_PORTABLE)
+  message(FATAL_ERROR "STRATA_CPU_ARCH (a host build for one CPU) and STRATA_PORTABLE (the AVX2 release build) exclude each other")
+endif()
 
 # #3202: Windows hands a program its command line in the system's ANSI code page (cp1251 / cp866 on a Russian Windows, cp1252 on an
 # English one), but the engine reads every path as UTF-8 (the run configs and the server write UTF-8). A model folder with
@@ -1741,7 +1750,21 @@ if(STRATA_NATIVE_EXPERTS)
       set(${_f} OFF CACHE BOOL "" FORCE)
     endforeach()
   else()
-    set(GGML_NATIVE ON CACHE BOOL "" FORCE)
+    if(STRATA_CPU_ARCH)
+      # ggml spells no x86 arch string (only GGML_CPU_ARM_ARCH), so name its ISA switches one by one: these are the
+      # flags ggml itself emits when GGML_NATIVE is off (-msse4.2 -mf16c -mfma -mbmi2 -mavx -mavx2 -mavx512f -mavx512cd
+      # -mavx512vl -mavx512dq -mavx512bw -mavx512vbmi -mavx512vnni -mavx512bf16), and none of them is the impure
+      # -march=native the Nix cc-wrapper skips.  VBMI2, BITALG, VPOPCNTDQ, VP2INTERSECT and IFMA are left out because
+      # no ggml kernel uses them (checked in this checkout: the guards there are __AVX2__, __AVX512F__, __AVX512VNNI__,
+      # __AVX512VBMI__ and __AVX512BF16__ only), so turning them on here would change nothing but the file name.
+      set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
+      foreach(_f GGML_SSE42 GGML_AVX GGML_AVX2 GGML_BMI2 GGML_FMA GGML_F16C GGML_AVX512 GGML_AVX512_VBMI GGML_AVX512_VNNI GGML_AVX512_BF16)
+        set(${_f} ON CACHE BOOL "" FORCE)
+      endforeach()
+      message(STATUS "strata: ggml-cpu built for STRATA_CPU_ARCH=${STRATA_CPU_ARCH} (AVX2 + AVX-512 F/CD/VL/DQ/BW/VBMI/VNNI/BF16)")
+    else()
+      set(GGML_NATIVE ON CACHE BOOL "" FORCE)
+    endif()
   endif()
   if(STRATA_GGML_DIR)
     add_subdirectory(${STRATA_GGML_DIR}/ggml ${CMAKE_BINARY_DIR}/ggml EXCLUDE_FROM_ALL)
