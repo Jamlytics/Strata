@@ -1,0 +1,227 @@
+{
+    "exe": "/home/tina/git/Strata-rdna3/engine-rdna3-znver5/strata",
+    "cwd": "/home/tina/git/Strata-rdna3",
+    "model_name": "Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-R79xtx",
+    "tokenizer": "/home/tina/git/Strata-data/packs/iq3_xxs/tokenizer",
+    "log": "/home/tina/git/Strata-rdna3/logs/serve-iq3_xxs-rdna3.log",
+    "port": 8080,
+    "drafting": "mtp",
+    "lib_dirs": [
+        "/nix/store/71wfqnjnj5nqzjpb396x6qd498qwckjy-rocm-root/lib"
+    ],
+    "settings": {
+        "--adapt-every": "1",
+        "--adapt-swaps": "160",
+        "--adapt-decay": "0.97"
+    },
+    "env": {
+        "HIP_VISIBLE_DEVICES": "0",
+        "STRATA_HIPBLASLT_TUNING": "/home/tina/git/Strata-rdna3/tools/hip/gfx1100-hipblaslt-100202.txt",
+        "STRATA_RDNA_MMVQ_WAVE": "3",
+        "STRATA_PEER_TRANSPORT": "host",
+        "STRATA_HIP_WMMA": "1",
+        "STRATA_SELECT_WMMA": "1",
+        "STRATA_SH_STREAM": "0",
+        "STRATA_PREFILL_AUTO_MAX": "32768",
+        "STRATA_PREFILL_MMQ_TILE_ROWS": "32",
+        "STRATA_GR_RDNA": "1",
+        "STRATA_GR_RDNA_Q8": "1",
+        "STRATA_RDNA_Q6K": "1",
+        "STRATA_GR_RDNA_A8": "1",
+        "STRATA_QFUSE": "1",
+        "STRATA_COMBINE_CPU": "1",
+        "STRATA_VERIFY_QDEDUP": "1",
+        "STRATA_WAIT_FUSE": "1",
+        "STRATA_ROUTE_PUBLISH": "1",
+        "STRATA_GR_INJ_UP": "1",
+        "STRATA_PF_FUSED": "1",
+        "STRATA_STAGER_RING": "64",
+        "STRATA_PREFILL_CPU_SHARE": "0.6",
+        "STRATA_PREFILL_CPU_SHARE_MAX": "4096",
+        "GPU_MAX_HW_QUEUES": "6",
+        "STRATA_GR_FUSED": "1",
+        "STRATA_GDN_HEAD": "1",
+        "STRATA_GDN_CHUNKED": "1",
+        "STRATA_GDN_CHUNK_GDV": "0",
+        "STRATA_PA_KLDS": "1",
+        "STRATA_GDN_PP": "1",
+        "STRATA_GDN_CONVL2": "1",
+        "STRATA_GDN_NOY": "1",
+        "STRATA_PF_GEMM": "1",
+        "STRATA_PF_PAD": "1",
+        "STRATA_HC_UPMIX": "1",
+        "STRATA_PF_HCDOWN": "1",
+        "STRATA_FUSE_CONVAB": "1",
+        "STRATA_HEAD_MIX_MULTI": "1",
+        "STRATA_PA_FAST": "1",
+        "STRATA_PF_GROUP_RES": "1",
+        "STRATA_PF_F16": "2",
+        "STRATA_PREFILL_RING": "192",
+        "STRATA_KV_HOST_DMA": "1",
+        "STRATA_ADAPT_OVERLAP": "1",
+        "STRATA_TOPK_SPLIT_MIN": "98304",
+        "STRATA_QSA_ROWS": "1",
+        "STRATA_ENGINE_NICE": "0",
+        "STRATA_ARENA_RAM_WAIT_S": "0"
+    },
+    "args": [
+        "--pack",
+        "/home/tina/git/Strata-data/packs/iq3_xxs",
+        "--native",
+        "/home/tina/git/Strata-data/models/IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+        "--ple-gguf",
+        "/home/tina/git/Strata-data/models/IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf",
+        "--expert-profile",
+        "/home/tina/git/Strata-rdna3/data/expert-profile.bin",
+        "--expert-cache",
+        "auto",
+        "--spec",
+        "4",
+        "--spec-min-p",
+        "0.5",
+        "--mtp",
+        "/home/tina/git/Strata-data/mtp/rt",
+        "--mtp-draft-vocab",
+        "/home/tina/git/Strata-rdna3/rdna3/draft_vocab_zh60k.bin",
+        "--mtp-q4",
+        "all",
+        "--mtp-window",
+        "4096",
+        "--max-context",
+        "131072",
+        "--kv",
+        "int8",
+        "--ple-io",
+        "ram",
+        "--ple-row-cache",
+        "1048576",
+        "--kv-resident",
+        "20480",
+        "--vram-reserve-mib",
+        "2048",
+        "--prefill",
+        "auto",
+        "--adapt-every",
+        "1",
+        "--adapt-swaps",
+        "32",
+        "--pcie-frac",
+        "0",
+        "--pool-workers",
+        "12",
+        "--conversation-cache-mib",
+        "0",
+        "--stats"
+    ],
+    "user_args": [],
+    "_comment": {
+        "what_this_is": "The same model, pack, shards, MTP runtime and expert profile as ../Strata-Tina-7900xtx/strata-iq3_xxs-hip-7900xtx.json, on the RDNA3 fork's engine (engine-rdna3/strata, built here by ./engine-rdna3-build.sh, engine 0.1.49.1 at 8b01b0c8, gfx1100 only).",
+        "no_measurement_here": "Nothing in this file is an IQ3_XXS measurement on this fork. The engine arguments were kept from this PC's working IQ3_XXS config; the environment block is the fork's measured IQ3_S one-GPU block (docs/RDNA3_SETTINGS.md, 'IQ3_S (GSQ-RCO), 1 GPU'), and the fork measured IQ3_S, UD-IQ4_XS and UD-Q4_K_XL only. Whether each of those switches helps IQ3_XXS on this card is unmeasured until this PC runs it.",
+        "checked_on_2026-11-19": "engine-rdna3/strata-device --list-devices with HIP_VISIBLE_DEVICES=0: device 0 = AMD Radeon RX 7900 XTX, arch gfx1100, 24.0 GiB, wave32. The binary carries .hip_fatbin device code, the WMMA kernels (prompt_attn_wmma_kernel) are in it, and 53 kernel compiles took third_party/rocwmma/library/include, so STRATA_SELECT_WMMA=1 has its implementation. --selftest was NOT run: this PC's 7900 XTX was serving the other engine at the time, and selftest wants most of the card.",
+        "tuning_table": "The fork's own configs point at gfx1100-hipblaslt-100200.txt, which is that PC's hipBLASLt version. This PC's library answers 100202, and the matching table is in this checkout, so 100202 is used here. A table changes which GEMM algorithm runs the prompt, so the answers' last digits differ from plain hipBLAS. Expected start line: 'prefill gemm: hipBLASLt tuning enabled (N rows, gfx1100, version 100202)'. If that line is missing, no table was taken.",
+        "kept_from_the_7900xtx_file": "--max-context 131072, --ple-io ram, --kv-resident 20480, --vram-reserve-mib 3072, --conversation-cache-mib 0, HIP_VISIBLE_DEVICES=0, STRATA_ARENA_RAM_WAIT_S=0. The fork's measured one-GPU block uses 262144, --ple-io direct, --kv-resident 32768, --vram-reserve-mib 512 and --conversation-cache-mib 8192. --vram-reserve-mib 3072 is kept because this card drives the desktop; --kv-resident can go to 32768 once the 'expert cache N slots, G GiB' line shows room (20480 was chosen for a 16 GiB card).",
+        "not_copied_from_the_fork": "STRATA_REFILL_SDMA and the STRATA_REFILL_* and STRATA_TP_* switches, and --tensor-parallel 2: those are the fork's two-card paths, and this file runs one 7900 XTX. Do not add --tensor-parallel 2 with the RX 6800 XT as the second card: this build is gfx1100 only and the fork's HIP target calls gfx1030 unvalidated. STRATA_HIP_PROMPT_F16, HSA_USERPTR_FOR_PAGED_MEM and GPU_PINNED_MIN_XFER_SIZE stay out as in the 7900 XTX file.",
+        "rccl": "The fork's HIP build compiles src/core/peer_experts.cpp, which includes <rccl/rccl.h>, and this ROCm has no RCCL. engine-rdna3-build.sh puts the declarations from ROCm/rccl rocm-7.2.3 (rccl 2.27.7) in third_party/rccl-include; no RCCL library is linked, and it is loaded with dlopen only for STRATA_PEER_TRANSPORT=rccl. This file uses 'host'.",
+        "one_server_at_a_time": "The other engine (../Strata-Tina-7900xtx/engine-gfx1100/strata) is the same model on the same card: start one, not both. Their arenas are the same bytes of RAM, and --ple-io ram holds the 26.8 GiB PLE table in host memory. The RX 6800 XT build (build-hip/, engine/) is untouched by this folder.",
+        "start": "sh run-iq3_xxs-huge-7900xtx-rdna3.sh   (it stops nothing; stop the other server first). Then read the log's 'expert cache N slots, G GiB', the free-VRAM line, the hipBLASLt table line and, if the 2 MiB pool is short, 'MAP_HUGETLB unavailable (needed N 2 MiB pages, vm.nr_hugepages=M)'.",
+        "measured_reference_to_beat": "On this PC the other engine's numbers for this exact model and pack are the ones to compare against, and they were never written down as a benchmark: compare run to run with rdna3/bench.py <config> rather than against rdna3/reference.json, which is IQ3_S / UD-IQ4_XS / UD-Q4_K_XL on a 9950X3D2 with 128 GB."
+    },
+    "report": {
+        "default": {
+            "pcie_frac": 0.55,
+            "spec_min_p": 0.5,
+            "pool_workers": 15
+        },
+        "pcie_sweep": {
+            "0.0": [
+                90.55535903784931,
+                86.80908782638183,
+                88.81487649181237
+            ],
+            "0.2": [
+                84.81314603763583,
+                87.62921886766618,
+                87.40781207320403
+            ],
+            "0.35": [
+                89.01870783781904,
+                90.25525313778027,
+                91.50046465079706
+            ],
+            "0.55": [
+                94.44403453110013,
+                94.6115751348954,
+                94.49283921452829
+            ],
+            "0.75": [
+                90.49133969600565,
+                87.80353958018932,
+                88.7532935792539
+            ],
+            "0.9": [
+                89.6484101414764,
+                89.81825836783385,
+                90.82523238487192
+            ],
+            "1.0": [
+                84.08329501412337,
+                82.08285237912017,
+                81.23373738655835
+            ]
+        },
+        "min_p_sweep": {
+            "0.3": [
+                93.45794392523365,
+                89.3293321236653,
+                90.17259598450158
+            ],
+            "0.5": [
+                94.13148992498897,
+                94.68856339695222,
+                93.1179979630438
+            ],
+            "0.7": [
+                91.55937052932762,
+                93.60146252285192,
+                92.67974802693506
+            ]
+        },
+        "confirm": {
+            "0.55/0.5": []
+        },
+        "workers": {
+            "15": [
+                93.4920750858228,
+                95.61514902517368
+            ],
+            "10": [
+                91.9738449378458,
+                90.84457061745918
+            ],
+            "8": [
+                88.18463658284533,
+                89.04967302073187
+            ],
+            "4": [
+                79.32573128408528,
+                78.68691215343948
+            ]
+        },
+        "adapt": {
+            "default": [
+                99.88722410182054,
+                99.3114406779661
+            ],
+            "1/80/0.97": [
+                105.80793559516964,
+                106.76971518534421
+            ],
+            "1/160/0.97": [
+                108.78147205895255,
+                107.03887651995204
+            ]
+        },
+        "seconds": 556,
+        "tok_s": 107.9
+    }
+}

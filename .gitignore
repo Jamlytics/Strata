@@ -33,9 +33,8 @@ td.log
 /models/
 /packs/
 /mtp/
-/run-*.bat
-/run-*.sh
-/strata-*.json
+
+
 /strata-*.log
 /build-strata.bat
 /build-strata-cuda12.bat

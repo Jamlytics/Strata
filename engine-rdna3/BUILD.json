@@ -1,0 +1,10 @@
+{
+  "source": "local-hip-manual (Strata-rdna3 fork)",
+  "backend": "hip",
+  "version": "0.1.49.1",
+  "archs": ["gfx1100"],
+  "rocwmma": "third_party/rocwmma @ 1ab208f4 (rocm-7.1.1 headers)",
+  "lib_dirs": ["/nix/store/71wfqnjnj5nqzjpb396x6qd498qwckjy-rocm-root/lib"],
+  "src": "8b01b0c8512d3885",
+  "built": "2026-11-19T18:48:03Z"
+}
