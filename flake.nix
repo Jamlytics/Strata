@@ -36,6 +36,8 @@
               #pi install npm:pi-ssh-remote
               pi install npm:pi-web-access
               pi install npm:pi-better-edit
+              pi install npm:pi-token-speed
+              pi install npm:@observal/pi-insights
             '';
           };
           cline = pkgs.mkShell {

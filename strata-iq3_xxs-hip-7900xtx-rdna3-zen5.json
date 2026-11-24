@@ -98,7 +98,7 @@
         "--kv-resident",
         "20480",
         "--vram-reserve-mib",
-        "2048",
+        "3072",
         "--prefill",
         "auto",
         "--adapt-every",

@@ -7,9 +7,9 @@
     "port": 8080,
     "host": "192.168.3.21",
     "backend": "hip",
-    "drafting": "dflash2",
+    "drafting": "mtp",
     "lib_dirs": [
-        "/nix/store/71wfqnjnj5nqzjpb396x6qd498qwckjy-rocm-root/lib"
+        "/nix/store/y5jgg38w0g7zr9x3z4gsbn0dnv9jvl07-rocm-root/lib"
     ],
     "sampling": {
         "temperature": 0.6,
@@ -90,7 +90,7 @@
         "--mtp-window",
         "4096",
         "--max-context",
-        "262144",
+        "131072",
         "--kv",
         "int8",
         "--ple-io",
@@ -100,7 +100,7 @@
         "--kv-resident",
         "32768",
         "--vram-reserve-mib",
-        "2048",
+        "4096",
         "--prefill",
         "auto",
         "--adapt-every",

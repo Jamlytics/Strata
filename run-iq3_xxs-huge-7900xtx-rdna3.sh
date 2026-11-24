@@ -19,7 +19,7 @@
 
 PORT="${1:-8080}"
 HOST="192.168.3.21"          # the other script binds 192.168.3.21 (LAN); keep 127.0.0.1 unless you want that
-CONFIG="${CONFIG:-strata-iq3_xxs-hip-7900xtx-rdna3.json}"   # CONFIG=... picks another build, e.g. CONFIG=strata-iq3_xxs-hip-7900xtx-rdna3-zen5.json
+CONFIG="${CONFIG:-strata-iq3_xxs-hip-7900xtx-rdna3-zen5.json}"   # CONFIG=... picks another build, e.g. CONFIG=strata-iq3_xxs-hip-7900xtx-rdna3-zen5.json
 if [ ! -f "$CONFIG" ]; then
   echo "no $CONFIG in $PWD - the run script looks for its config next to itself."
   echo "configs in this folder:"; ls strata-*.json 2>/dev/null | sed 's/^/  /'
