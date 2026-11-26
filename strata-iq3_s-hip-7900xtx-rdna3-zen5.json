@@ -8,6 +8,7 @@
     "host": "192.168.3.21",
     "backend": "hip",
     "drafting": "mtp",
+    "api_monitor": true,
     "lib_dirs": [
         "/nix/store/y5jgg38w0g7zr9x3z4gsbn0dnv9jvl07-rocm-root/lib"
     ],
